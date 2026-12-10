@@ -1,0 +1,1131 @@
+/* --- Variables de couleurs modernes --- */
+:root {
+  --primary-color: #4f46e5;       /* Indigo moderne */
+  --primary-hover: #4338ca;
+  --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); /* Fond sombre élégant */
+  --card-bg: #1e293b;             /* Gris bleu pour les cartes */
+  --card-border: #334155;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent-blue: #38bdf8;
+}
+
+/* --- Style Général --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Style des icônes FontAwesome */
+.icon-book {
+    font-size: 2rem;
+    color: #a0aec0;
+}
+
+.wishlist-icon-box i {
+    font-size: 1.2rem;
+    color: #a0aec0;
+}
+
+.btn-delete-item i {
+    font-size: 1rem;
+}
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+  width: 100%;
+}
+
+/* --- En-tête / Navbar --- */
+header, nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 30px;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-left: 20px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: var(--accent-blue);
+}
+
+/* --- Section Héro / Recherche --- */
+.hero {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 40px 20px;
+  text-align: center;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+.hero h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  background: linear-gradient(to right, #ffffff, var(--accent-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  color: var(--text-muted);
+  margin-bottom: 25px;
+}
+
+.search-form {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.search-form input {
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+  background: #0f172a;
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.search-form input:focus {
+  border-color: var(--accent-blue);
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+/* --- Grille des Livres --- */
+.section-title {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+.books-grid {
+  display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.book-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 15px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.4);
+  border-color: var(--primary-color);
+}
+
+.book-cover {
+  width: 100%;
+  height: 180px;
+  background-color: #0f172a;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+  font-size: 2rem;
+  color: var(--accent-blue);
+  overflow: hidden; /* Empêche l'image de dépasser des coins arrondis */
+}
+
+/* Style appliqué à l'image à l'intérieur de la couverture */
+.book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Recadre proprement l'image sans la déformer */
+  border-radius: 8px;
+}
+
+.book-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+
+.book-link {
+  margin-top: auto;
+  color: var(--accent-blue);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  display: inline-block;
+  padding-top: 10px;
+}
+
+.book-link:hover {
+  text-decoration: underline;
+}
+
+/* --- Pied de page --- */
+footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 25px 0;
+  color: var(--text-muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9rem;
+}
+
+/* Page des Résultats */
+.results-container {
+    padding: 20px 0;
+}
+
+.results-container h1 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.search-query-box {
+    background-color: var(--card-bg, #1a1e29);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    color: var(--text-muted, #a0aec0);
+}
+
+.search-query-box strong {
+    color: #ffffff;
+}
+
+.results-count {
+    margin-bottom: 20px;
+    font-weight: 500;
+    color: #e2e8f0;
+}
+
+.results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.result-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--card-bg, #1e2430);
+    padding: 15px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.result-card:hover {
+    background-color: #252d3d;
+    transform: translateX(4px);
+}
+
+.result-card-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.result-card-icon {
+    width: 50px;
+    height: 50px;
+    background-color: #141721;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.result-card-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.result-title {
+    margin: 0 0 5px 0;
+    font-size: 1.1rem;
+    color: #ffffff;
+}
+
+.result-author {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #a0aec0;
+}
+
+.result-arrow {
+    color: #a0aec0;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.error-msg {
+    color: #ff6b6b;
+    text-align: center;
+    padding: 20px;
+}
+
+.empty-msg {
+    text-align: center;
+    color: var(--text-muted, #a0aec0);
+    padding: 30px;
+}
+
+/* Alignement spécifique avec la Maquette 3 */
+.menu-label {
+    color: var(--text-muted, #a0aec0);
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.details-wrapper {
+    padding: 20px 0;
+}
+
+.page-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #ffffff;
+}
+
+/* Carte détaillée */
+.book-detail-card {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.book-cover-box {
+    width: 110px;
+    height: 110px;
+    background-color: #1a1e29;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.book-cover-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.icon-book {
+    font-size: 2.2rem;
+}
+
+.book-main-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.book-detail-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+    color: #ffffff;
+}
+
+.book-meta {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #cbd5e0;
+}
+
+.book-meta strong {
+    color: #a0aec0;
+    font-weight: normal;
+}
+
+/* Section Description */
+.book-description-section {
+    margin-bottom: 30px;
+}
+
+.book-description-section h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+.book-description-section p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #a0aec0;
+    line-height: 1.5;
+}
+
+/* La page de détails */
+.action-section {
+    margin-top: 20px;
+}
+
+.btn-pill-white {
+    width: 100%;
+    height: 48px;
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    border-radius: 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+.btn-pill-white:hover {
+    opacity: 0.9;
+}
+
+.btn-pill-white:active {
+    transform: scale(0.99);
+}
+
+/* Page Liste de lecture  */
+.wishlist-wrapper {
+    padding: 20px 0;
+}
+
+.page-subtitle {
+    color: #a0aec0;
+    font-size: 0.95rem;
+    margin-top: -15px;
+    margin-bottom: 25px;
+}
+
+.wishlist-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.wishlist-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #1e2430;
+    padding: 15px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.wishlist-card-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.wishlist-icon-box {
+    width: 48px;
+    height: 48px;
+    background-color: #141721;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.wishlist-title {
+    margin: 0 0 4px 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.wishlist-author {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #a0aec0;
+}
+
+/* Bouton Supprimer (Poubelle) */
+.btn-delete-item {
+    background: transparent;
+    border: none;
+    color: #a0aec0;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 8px;
+    border-radius: 6px;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.btn-delete-item:hover {
+    color: #ff6b6b;
+    background-color: rgba(255, 107, 107, 0.1);
+}
+
+/* --- Administration --- */
+/* --- Administration --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Conteneur principal de la page Admin pour centrer la carte */
+/* Structure générale de l'administration */
+.admin-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  width: 100%;
+}
+
+.admin-card {
+  background-color: #151b23 !important;
+  border: 1px solid #212830;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 28px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  box-sizing: border-box;
+}
+
+/* En-tête de l'administration */
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #212830;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #f0f6fc;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-title i {
+  color: #388bfd;
+}
+
+.logout-link {
+  color: #8d96a0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: #212830;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.logout-link:hover {
+  color: #ffffff;
+  background-color: #262c36;
+}
+
+/* Barre supérieure (Titre de section + Bouton Ajouter) */
+.admin-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.admin-top-bar h2 {
+  font-size: 1.15rem;
+  margin: 0;
+  color: #f0f6fc;
+}
+
+.btn-add {
+  background-color: #238636;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s;
+}
+
+.btn-add:hover {
+  background-color: #2ea043;
+}
+
+/* Champ de recherche administration */
+.search-box {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.search-box i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8d96a0;
+}
+
+.admin-input-search {
+  width: 100%;
+  padding: 10px 14px 10px 40px;
+  border-radius: 8px;
+  border: 1px solid #212830;
+  background-color: #0b0e14;
+  color: #f0f6fc;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.admin-input-search:focus {
+  border-color: #388bfd;
+}
+
+/* Tableau d'affichage des livres */
+.table-responsive {
+  border-radius: 8px;
+  border: 1px solid #212830;
+  overflow: hidden;
+  background-color: #0b0e14;
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.custom-table th {
+  background-color: #151b23;
+  color: #8d96a0;
+  padding: 12px 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-bottom: 1px solid #212830;
+}
+
+.custom-table th.th-actions {
+  text-align: right;
+}
+
+.custom-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #1b2129;
+  vertical-align: middle;
+}
+
+.custom-table tr:last-child td {
+  border-bottom: none;
+}
+
+.custom-table tr:hover td {
+  background-color: #12171f;
+}
+
+.badge-id {
+  color: #388bfd;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.book-title {
+  color: #f0f6fc;
+  font-weight: 600;
+}
+
+.book-author {
+  color: #8d96a0;
+}
+
+.action-cell {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.btn-action {
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 4px;
+  transition: 0.2s;
+}
+
+.btn-action.edit {
+  background-color: rgba(56, 139, 253, 0.12);
+  color: #58a6ff;
+  border: 1px solid rgba(56, 139, 253, 0.25);
+}
+
+.btn-action.edit:hover {
+  background-color: #1f6beb;
+  color: #ffffff;
+}
+
+.btn-action.delete {
+  background-color: rgba(248, 81, 73, 0.12);
+  color: #f85149;
+  border: 1px solid rgba(248, 81, 73, 0.25);
+}
+
+.btn-action.delete:hover {
+  background-color: #da3633;
+  color: #ffffff;
+}
+
+/* Formulaires (ajouter.php / modifier.php) */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  color: #f0f6fc;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #212830;
+  background-color: #0b0e14;
+  color: #f0f6fc;
+  font-size: 0.95rem;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.form-control:focus {
+  border-color: #388bfd;
+}
+
+.btn-submit {
+  background-color: #238636;
+  color: #ffffff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+  background-color: #2ea043;
+}
+
+.alert-error {
+  color: #f85149;
+  background-color: rgba(248, 81, 73, 0.1);
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(248, 81, 73, 0.2);
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #8d96a0;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: #ffffff;
+}
+
+/*--- AJOUTER ---*/
+.admin-card {
+      background-color: #151b23 !important;
+      max-width: 600px;
+      width: 100%;
+      padding: 30px;
+      border-radius: 12px;
+      border: 1px solid #212830;
+    }
+    
+    .back-link {
+      color: #8b949e;
+      text-decoration: none;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: #58a6ff;
+    }
+
+    .alert-error {
+      background-color: rgba(248, 81, 73, 0.15);
+      color: #f85149;
+      border: 1px solid rgba(248, 81, 73, 0.3);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      color: #c9d1d9;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #30363d;
+      background-color: #0d1117;
+      color: #f0f6fc;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: #58a6ff;
+    }
+
+    .btn-submit {
+      background-color: #238636;
+      color: #ffffff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s;
+    }
+
+    .btn-submit:hover {
+      background-color: #2ea043;
+    }
+
+    /*--- Modifier ---*/
+    .admin-card {
+      background-color: #151b23 !important;
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .back-link {
+      color: #8b949e;
+      text-decoration: none;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: #58a6ff;
+    }
+
+    .alert-error {
+      background-color: rgba(248, 81, 73, 0.15);
+      color: #f85149;
+      border: 1px solid rgba(248, 81, 73, 0.3);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      color: #c9d1d9;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #30363d;
+      background-color: #0d1117;
+      color: #f0f6fc;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: #58a6ff;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .btn-submit {
+      background-color: #1f6feb;
+      color: #ffffff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s;
+    }
+
+    .btn-submit:hover {
+      background-color: #388bfd;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* --- Supprimer --- */
+        .delete-card {
+      background-color: #151b23;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 32px;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .icon-box {
+      width: 64px;
+      height: 64px;
+      background-color: rgba(248, 81, 73, 0.1);
+      border: 1px solid rgba(248, 81, 73, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px auto;
+      color: #f85149;
+      font-size: 1.8rem;
+    }
+
+    .delete-title {
+      color: #f0f6fc;
+      font-size: 1.3rem;
+      margin: 0 0 12px 0;
+      font-weight: 600;
+    }
+
+    .delete-message {
+      color: #8b949e;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .book-info {
+      background-color: #0d1117;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 28px;
+      color: #c9d1d9;
+      font-size: 0.9rem;
+      word-break: break-word;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.2s;
+    }
+
+    .btn-cancel {
+      background-color: #212830;
+      color: #c9d1d9;
+      border: 1px solid #30363d;
+    }
+
+    .btn-cancel:hover {
+      background-color: #30363d;
+      color: #f0f6fc;
+    }
+    .btn-confirm {
+      background-color: #da3633;
+      color: #ffffff;
+    }
+    .btn-confirm:hover {
+      background-color: #f85149;
+    }
+
+    /*--- Bienvenue ---*/
+    .welcome-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 16px;
+      padding: 50px 40px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .brand-title {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: #8b949e;
+      font-size: 1.1rem;
+      margin-bottom: 35px;
+    }
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .btn-welcome {
+      padding: 14px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+    .btn-login {
+      background-color: #6366f1;
+      color: #ffffff;
+    }
+    .btn-login:hover {
+      background-color: #4f46e5;
+    }
+    .btn-register {
+      background-color: transparent;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+    }
+    .btn-register:hover {
+      background-color: #21262d;
+      color: #ffffff;
+    }

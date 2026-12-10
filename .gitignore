@@ -1,0 +1,7 @@
+cat << 'EOF' > .gitignore
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+EOF
