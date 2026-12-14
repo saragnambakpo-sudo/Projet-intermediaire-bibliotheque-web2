@@ -99,7 +99,7 @@ if ($id) {
           <?php endif; ?>
 
           <!-- Bouton Emprunter le livre -->
-          <button id="btnAction" class="btn-pill-white" data-id="<?= $livre['id'] ?>" style="flex: 1; min-width: 200px;">
+          <button id="btnAction" class="btn-pill-white" data-id="<?= $livre['id'] ?>" >
             Emprunter le livre
           </button>
         </div>
